@@ -132,5 +132,34 @@ if (!html.includes('id="bollygram"')) {
   replaceOnce('</head>', '<link rel="stylesheet" href="./bollygram.css?v=bollygram-23-20261231">\n</head>');
   replaceOnce('</body>', '<script src="./bollygram.js?v=bollygram-23-20261231"></script>\n</body>');
 }
+
+// Keep the brand visible and move the existing section links into one accessible hamburger menu.
+if (!html.includes('id="rink-menu-toggle"')) {
+  const navPattern = /(<header\b[^>]*>[\s\S]*?)(<nav\b)([^>]*>)([\s\S]*?<\/nav>)/i;
+  if (!navPattern.test(html)) throw new Error('Missing header navigation for hamburger menu');
+  html = html.replace(navPattern, (_, before, tag, attrs, links) =>
+    before + '<button type="button" id="rink-menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="rink-site-menu"><span></span><span></span><span></span></button>\n        ' +
+    tag + ' id="rink-site-menu" aria-label="Main navigation" hidden' + attrs + links);
+  replaceOnce('</head>', '<style id="rink-menu-style">\n' + 
+    'header #nav-now-playing{display:none!important}' +
+    '#rink-menu-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:46px;height:46px;padding:8px;border:1px solid rgba(255,255,255,.16);border-radius:9px;color:#fdf5f0;background:rgba(255,255,255,.035);cursor:pointer;flex-shrink:0}' +
+    '#rink-menu-toggle span{width:21px;height:2px;border-radius:2px;background:currentColor;transition:transform .22s ease,opacity .22s ease}' +
+    '#rink-menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}' +
+    '#rink-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}' +
+    '#rink-menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}' +
+    '#rink-menu-toggle:focus-visible,#rink-site-menu a:focus-visible{outline:2px solid #ff1680;outline-offset:3px}' +
+    'header #rink-site-menu[hidden]{display:none!important}' +
+    'header #rink-site-menu:not([hidden]){position:absolute;top:calc(100% + 8px);right:clamp(12px,3vw,48px);display:flex;flex-direction:column;align-items:stretch;gap:0;width:min(320px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 78px);overflow:auto;white-space:normal;padding:8px 15px;border:1px solid rgba(255,255,255,.15);border-radius:14px;background:#130d10;box-shadow:0 18px 48px rgba(0,0,0,.6);font-size:13px;animation:rinkMenuIn .18s ease-out both}' +
+    '#rink-site-menu a{display:block;padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.08);text-decoration:none;color:#fdf5f0;line-height:1.4}' +
+    '#rink-site-menu a:last-child{border-bottom:0;color:#ff428b}' +
+    '#rink-site-menu a:hover,#rink-site-menu a:focus-visible{color:#ff428b;background:rgba(255,255,255,.04)}' +
+    '@keyframes rinkMenuIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}' +
+    '@media(prefers-reduced-motion:reduce){#rink-menu-toggle span,#rink-site-menu{transition:none!important;animation:none!important}}' +
+    '\n</style>\n</head>');
+  replaceOnce('</body>', '<script id="rink-menu-script">\n' +
+    '(function(){const button=document.getElementById("rink-menu-toggle"),menu=document.getElementById("rink-site-menu");if(!button||!menu)return;function setOpen(open,focus){menu.hidden=!open;button.setAttribute("aria-expanded",String(open));button.setAttribute("aria-label",open?"Close navigation":"Open navigation");if(focus)button.focus();}button.addEventListener("click",()=>setOpen(menu.hidden));menu.addEventListener("click",e=>{if(e.target.closest("a"))setOpen(false,true)});document.addEventListener("click",e=>{if(!menu.hidden&&!menu.contains(e.target)&&!button.contains(e.target))setOpen(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden)setOpen(false,true)});})();' +
+    '\n</script>\n</body>');
+}
+
 fs.writeFileSync(path, html);
 console.log('DJ RINK section updates applied');
