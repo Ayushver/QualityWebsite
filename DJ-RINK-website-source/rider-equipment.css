@@ -1,4 +1,4 @@
-/* Equipment cards: scoped exclusively to the Technical Rider tab. */
+/* Photo-first cards shared by all four rider tabs. */
 #rider-panel.technical-rider-active{display:block;min-width:0;padding:clamp(16px,3vw,42px)}
 .technical-rider-heading{margin-bottom:clamp(18px,3vw,36px)}
 .technical-rider-heading h3{font-size:clamp(28px,4vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.035em;margin:8px 0 10px}
@@ -30,3 +30,19 @@
 @media(min-width:1600px){.technical-equipment-grid{gap:24px}}
 @media(max-width:639px){.technical-equipment-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(86%,320px);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#855747 transparent;overscroll-behavior-x:contain;gap:12px;padding:2px 2px 12px;align-items:start}.technical-equipment{scroll-snap-align:start}.equipment-caption{padding:14px}.equipment-visual{aspect-ratio:5/4}}
 @media(prefers-reduced-motion:reduce){.technical-equipment,.equipment-visual img,.equipment-chevron::before{transition:none}.technical-equipment[open] .equipment-specs{animation:none}}
+
+/* Photo tiles align with the technical equipment card image frames. */
+.equipment-visual.equipment-visual-scene{padding:0;background:#211719}
+.equipment-scene{width:100%;aspect-ratio:1;flex:none;background-image:url("./rider-equipment/hospitality-scenes-v1.jpg");background-size:300% 300%;background-repeat:no-repeat;transition:transform .45s cubic-bezier(.2,.7,.25,1)}
+.scene-0{background-position:0% 0%}
+.scene-1{background-position:50% 0%}
+.scene-2{background-position:100% 0%}
+.scene-3{background-position:0% 50%}
+.scene-4{background-position:50% 50%}
+.scene-5{background-position:100% 50%}
+.scene-6{background-position:0% 100%}
+.scene-7{background-position:50% 100%}
+.scene-8{background-position:100% 100%}
+@media(min-width:768px){.technical-equipment-grid.rider-three-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(hover:hover){.technical-equipment summary:hover .equipment-scene{transform:scale(1.045)}}
+@media(prefers-reduced-motion:reduce){.equipment-scene{transition:none}}
