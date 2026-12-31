@@ -25,3 +25,8 @@ footer .footer-social{justify-content:center;flex-wrap:wrap}
  #shows .show-open-details:focus-visible,#shows .show-close-details:focus-visible{outline:2px solid #e8a178;outline-offset:3px}
 }
 @media(prefers-reduced-motion:reduce){#shows .show-flip-ready .show-front,#shows .show-flip-ready .show-back{transition:none!important;transform:none!important}}
+
+/* Hide the native format hint only when the date input is empty and unfocused. */
+#booking-form #bk-date.date-empty:not(:focus){color:transparent}
+#booking-form #bk-date.date-empty:not(:focus)::-webkit-datetime-edit,#booking-form #bk-date.date-empty:not(:focus)::-webkit-date-and-time-value{color:transparent}
+#booking-form #bk-date::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}

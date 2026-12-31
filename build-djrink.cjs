@@ -119,8 +119,8 @@ editSection('shows', section => {
 // A past date cannot be submitted, even if the native picker is bypassed.
 replaceOnce("      if ([payload.name,payload.venue,payload.city]", "      const nowDate = new Date();\n      const minDate = nowDate.getFullYear()+'-'+String(nowDate.getMonth()+1).padStart(2,'0')+'-'+String(nowDate.getDate()).padStart(2,'0');\n      if (payload.date && payload.date < minDate) { feedback.textContent='Please select today or a future event date.'; return; }\n      if ([payload.name,payload.venue,payload.city]");
 if (!html.includes('dj-final-layout.css')) {
-  replaceOnce('</head>', '<link rel="stylesheet" href="./dj-final-layout.css?v=clean-form-flip-20261231">\n</head>');
-  replaceOnce('</body>', '<script src="./dj-final-layout.js?v=clean-form-flip-20261231"></script>\n</body>');
+  replaceOnce('</head>', '<link rel="stylesheet" href="./dj-final-layout.css?v=clean-date-hint-20261231">\n</head>');
+  replaceOnce('</body>', '<script src="./dj-final-layout.js?v=clean-date-hint-20261231"></script>\n</body>');
 }
 // Remove the redundant hero metadata strip, preserving the banner, posters and genre marquee.
 editSection('hero', section => removeRequired(section, /<!-- Hero Bottom Meta Strip -->[\s\S]*?(?=<!-- Genre Marquee -->)/, 'hero metadata strip'));

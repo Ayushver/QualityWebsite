@@ -4,7 +4,7 @@
  function init(){
   const date=document.getElementById('bk-date');
   if(date){
-   const refresh=()=>{date.min=localToday();if(date.value&&date.value<date.min)date.setCustomValidity('Please select today or a future event date.');else date.setCustomValidity('')};
+   const refresh=()=>{date.classList.toggle('date-empty',!date.value);date.min=localToday();if(date.value&&date.value<date.min)date.setCustomValidity('Please select today or a future event date.');else date.setCustomValidity('')};
    refresh();date.addEventListener('focus',refresh);date.addEventListener('change',refresh);date.addEventListener('input',refresh);window.addEventListener('pageshow',refresh);
    date.form?.addEventListener('submit',e=>{refresh();if(!date.checkValidity()){e.preventDefault();e.stopImmediatePropagation();date.reportValidity()}},true);
    date.form?.addEventListener('reset',()=>setTimeout(refresh,0));
