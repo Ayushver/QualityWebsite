@@ -47,10 +47,12 @@ if (!/id=["']shows["']/.test(html)) {
   replaceOnce('<section id="riders"', shows + '<section id="riders"');
   replaceOnce('<a href="#riders" class="hover:text-white transition-colors">RIDERS</a>', '<a href="#shows" class="hover:text-white transition-colors">SHOWS</a>\n          <a href="#riders" class="hover:text-white transition-colors">RIDERS</a>');
 }
+// The booth is a responsive grid, not a swipe carousel; preserve every control ID.
+html = html.replace('xl:grid-cols-12 gap-4 mobile-swipe-track" data-carousel-label="Mixer decks"', 'xl:grid-cols-12 gap-4" data-carousel-label="Mixer decks"');
 if (!html.includes('album-orbit.css')) {
   replaceOnce('</head>', '<link rel="stylesheet" href="./album-orbit.css">\n</head>');
   replaceOnce('</body>', '<script src="./album-orbit.js"></script>\n</body>');
 }
-html = html.replace(/(\.\/album-orbit\.(?:js|css))(?:\?[^"']*)?(?=["'])/g, '$1?v=mobile-mixer-20261231');
+html = html.replace(/(\.\/album-orbit\.(?:js|css))(?:\?[^"']*)?(?=["'])/g, '$1?v=responsive-motion-20261231');
 fs.writeFileSync(path, html);
 console.log('DJ RINK section updates applied');

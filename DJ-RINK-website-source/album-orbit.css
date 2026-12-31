@@ -74,75 +74,82 @@
  #hero .hero-photo-stage > a[href="#albums"] img,#hero .hero-photo-stage > a[href="#achievements"] img{max-width:100%;height:auto}
  #hero .hero-photo-stage > a[href="#albums"] .p-3,#hero .hero-photo-stage > a[href="#achievements"] .p-3{padding:5px}
 }
+/* Hero motion is started by the viewport/image-ready lifecycle, not the stylesheet load. */
 @media(max-width:767px) and (prefers-reduced-motion:no-preference){
- #hero .hero-photo-stage > a[href="#albums"]{animation:mobilePosterRise 1.25s cubic-bezier(.18,.75,.24,1) .18s backwards}
- #hero .hero-photo-stage > a[href="#achievements"]{animation:mobilePosterRise 1.25s cubic-bezier(.18,.75,.24,1) .36s backwards}
- @keyframes mobilePosterRise{from{opacity:0;scale:.4;translate:0 65px;filter:blur(6px)}to{opacity:1;scale:1;translate:0 0;filter:blur(0)}}
+ #hero .hero-photo-stage.hero-motion-ready > a[href="#albums"]{animation:mobilePosterRise 1.15s cubic-bezier(.18,.75,.24,1) .12s backwards,mobilePosterFloat 5.4s ease-in-out 1.4s infinite}
+ #hero .hero-photo-stage.hero-motion-ready > a[href="#achievements"]{animation:mobilePosterRise 1.15s cubic-bezier(.18,.75,.24,1) .24s backwards,mobilePosterFloat 5.4s ease-in-out 1.55s infinite}
+ @keyframes mobilePosterRise{from{opacity:.15;scale:.6;translate:0 38px}to{opacity:1;scale:1;translate:0 0}}
+ @keyframes mobilePosterFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+ #albums #albums-grid.orbit-active > div .aspect-square > img{transform:scale(1);transition:transform .45s ease}
+ #albums #albums-grid.orbit-active > div.release-in-view .aspect-square > img{transform:scale(1.04)}
+ #albums #albums-grid.orbit-active > div.release-in-view{border-color:#e8a17895;box-shadow:0 8px 22px #e8a17820}
+}
+@media(max-width:767px){
+ #hero .hero-photo-stage > a[href="#albums"],#hero .hero-photo-stage > a[href="#achievements"]{position:absolute!important;padding:5px;transform:translateY(-38%) rotate(-5deg);font-size:9px;box-sizing:border-box}
+ #hero .hero-photo-stage > a[href="#achievements"]{transform:translateY(-38%) rotate(5deg)}
+ #hero .hero-photo-stage > a > div:first-child > div{padding:4px}
+ #hero .hero-photo-stage > a > div:last-child{flex-wrap:wrap;gap:2px;font-size:8px}
+ #hero .hero-photo-stage > a span{overflow-wrap:anywhere}
+ #albums #albums-grid.orbit-active{grid-template-columns:none!important;grid-auto-columns:min(86%,320px);scroll-padding-inline:0;align-items:stretch}
+ #albums #albums-grid.orbit-active > div{min-width:0}
+ #albums #albums-grid.orbit-active > div .p-3{flex-wrap:wrap}
+ #albums #albums-grid.orbit-active > div .p-3 button{min-height:44px;min-width:0}
 }
 
-/* Phone mixer: each deck and the mixer occupy independent, contained rows. */
-@media (max-width: 767px) {
-  #booth #mixer-carousel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-flow: row;
-    grid-auto-columns: auto;
-    align-items: start;
-    gap: 16px;
-    width: 100%;
-    min-width: 0;
-    overflow: visible;
-    scroll-snap-type: none;
-    touch-action: auto;
-  }
-  #booth #mixer-carousel > div {
-    position: relative;
-    isolation: isolate;
-    contain: paint;
-    grid-column: 1 / -1;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    box-sizing: border-box;
-    scroll-snap-align: none;
-    padding: clamp(10px, 3.5vw, 16px);
-  }
-  #booth #mixer-carousel > div > .gap-4 {
-    display: grid;
-    grid-template-columns: minmax(44px, 1fr) minmax(0, 2.5fr) minmax(54px, 1fr);
-    justify-items: center;
-    align-items: center;
-    gap: 6px;
-  }
-  #booth #mixer-carousel [id$="-jog"] {
-    width: 100%;
-    max-width: 144px;
-    height: auto;
-    aspect-ratio: 1;
-    min-width: 0;
-  }
-  #booth #mixer-carousel [id$="-tempo"] {
-    max-width: 60px;
-    touch-action: none;
-  }
-  #booth #mixer-carousel > div > .grid-cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-    padding: clamp(8px, 2.5vw, 12px);
-  }
-  #booth #mixer-carousel > div > .grid-cols-3 > div {
-    min-width: 0;
-  }
-  #booth #mixer-carousel input[type="range"]:not([id$="-tempo"]) {
-    min-width: 0;
-    max-width: 100%;
-  }
-  #booth #mixer-carousel button[onclick="stopAllDecks()"] {
-    white-space: nowrap;
-    max-width: 100%;
-    padding-inline: 4px;
-  }
-  #booth #mixer-carousel > div > .grid-cols-3 > div:nth-child(2) {
-    align-self: stretch;
-  }
+/* Responsive, self-contained booth. Rotating jog wheels stay inside their own decks. */
+#booth{overflow:hidden}
+#booth>div{width:100%;min-width:0;box-sizing:border-box}
+#booth h2{font-size:clamp(1.85rem,5vw,3.75rem);line-height:1.02;overflow-wrap:anywhere}
+#booth #mixer-carousel{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;
+ grid-auto-columns:auto!important;gap:clamp(12px,2vw,20px);width:100%;min-width:0;align-items:stretch;
+ overflow:visible!important;scroll-snap-type:none!important;touch-action:auto;box-sizing:border-box;
+}
+#booth #mixer-carousel>div{position:relative;isolation:isolate;contain:paint;display:flex;flex-direction:column;
+ width:100%;min-width:0;max-width:100%;box-sizing:border-box;grid-column:auto!important;
+ padding:clamp(12px,2vw,20px);scroll-snap-align:none;gap:4px}
+#booth #mixer-carousel>div>div{min-width:0;max-width:100%}
+#booth #mixer-carousel>div>.gap-4{
+ display:grid;grid-template-columns:minmax(44px,.8fr) minmax(0,1.8fr) minmax(54px,1fr);
+ align-items:center;justify-items:center;gap:clamp(6px,1vw,12px)
+}
+#booth #mixer-carousel [id$="-jog"]{
+ position:relative;display:flex;align-items:center;justify-content:center;
+ width:100%;max-width:160px;height:auto;aspect-ratio:1;min-width:0;flex-shrink:1;border-radius:50%
+}
+#booth #mixer-carousel [id$="-jog"]>div:first-child{width:78%;height:78%;min-width:0}
+#booth #mixer-carousel [id$="-jog"]>div:first-child>div{width:50%;height:50%;aspect-ratio:1}
+#booth #mixer-carousel [id$="-jog"] img{width:100%;height:100%;object-fit:cover}
+#booth #mixer-carousel [id$="-tempo"]{max-width:60px;touch-action:none}
+#booth #mixer-carousel canvas{display:block;width:100%;max-width:100%;height:44px}
+#booth #mixer-carousel>div>.grid-cols-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ align-items:stretch;gap:clamp(5px,1vw,12px);padding:clamp(8px,1vw,12px)}
+#booth #mixer-carousel>div>.grid-cols-3>div{min-width:0;max-width:100%}
+#booth #mixer-carousel>div>.grid-cols-3>div:nth-child(2){height:auto;align-self:stretch}
+#booth #mixer-carousel input[type="range"]:not([id$="-tempo"]){min-width:0;max-width:100%;width:100%;touch-action:none}
+#booth #mixer-carousel button[onclick="stopAllDecks()"]{white-space:nowrap;max-width:100%;padding-inline:4px;min-height:36px}
+#booth #mixer-carousel .knob-ring{touch-action:none;flex-shrink:0}
+#booth #mixer-carousel + .mobile-swipe-controls{display:none!important}
+@media(min-width:768px) and (max-width:1099px){
+ #booth #mixer-carousel{max-width:660px;margin-inline:auto}
+}
+@media(min-width:1100px){
+ #booth #mixer-carousel{grid-template-columns:minmax(0,1fr) minmax(0,1.06fr) minmax(0,1fr)!important}
+}
+@media(max-width:767px){
+ #booth{padding-block:clamp(44px,9vw,72px)}
+ #booth .genre-pill{max-width:100%;font-size:10px;letter-spacing:.025em;padding:8px 10px}
+ #booth #mixer-carousel>div{padding:clamp(10px,3.3vw,16px)}
+ #booth #mixer-carousel>div>.gap-4{grid-template-columns:minmax(56px,.7fr) minmax(0,1.5fr);gap:12px}
+ #booth #mixer-carousel [id$="-jog"]{max-width:clamp(116px,40vw,176px)}
+ #booth #mixer-carousel>div>.gap-4>div:last-child{grid-column:1/-1;width:100%;max-width:100%;display:grid;
+ grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+ #booth #mixer-carousel [id$="-tempo"]{transform:none!important;margin:0!important;width:100%!important;max-width:100%;height:32px}
+ #booth #mixer-carousel>div>.grid-cols-3{gap:6px;padding:8px}
+ #booth #mixer-carousel>div>.grid-cols-3>div{gap:8px}
+ #booth #mixer-carousel .knob-ring{width:clamp(36px,11vw,44px);height:clamp(36px,11vw,44px)}
+ #booth #mixer-carousel .knob-indicator{transform-origin:50% 15px}
+ #booth #mixer-carousel input[type="range"]:not([id$="-tempo"]){min-height:24px}
+ #booth #mixer-carousel button:not([id*="play-btn"]){max-width:100%}
+ #booth #mixer-carousel>div>div:last-child{flex-wrap:wrap;gap:6px}
 }
