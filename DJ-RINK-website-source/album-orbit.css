@@ -1,0 +1,6 @@
+#albums .orbit-stage{position:relative;isolation:isolate;overflow:hidden;height:clamp(400px,48vw,800px);width:100%;margin:auto}
+#albums .orbit-banner{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:clamp(130px,36%,620px);max-height:55%;object-fit:contain;border-radius:18px;z-index:1}
+#albums #albums-grid.orbit-active{position:absolute;inset:0;display:block;overflow:visible;scroll-snap-type:none;padding:0;pointer-events:none}
+#albums #albums-grid.orbit-active>div{position:absolute;width:clamp(90px,16%,220px);min-width:0;pointer-events:auto;will-change:transform;transition:border-color .2s;box-shadow:0 12px 32px #0009}
+#albums .orbit-toggle{border:1px solid #e8a17866;border-radius:999px;padding:8px 16px;color:#e8a178;background:#1b1213}
+@media(max-width:600px){#albums .orbit-stage{height:440px}#albums #albums-grid.orbit-active>div{width:105px}#albums #albums-grid.orbit-active>div .p-4{padding:6px}#albums #albums-grid.orbit-active>div .font-black{font-size:10px}#albums #albums-grid.orbit-active>div .p-3{padding:4px;gap:2px}#albums #albums-grid.orbit-active>div button{font-size:8px}}
