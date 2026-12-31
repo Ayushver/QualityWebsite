@@ -79,3 +79,70 @@
  #hero .hero-photo-stage > a[href="#achievements"]{animation:mobilePosterRise 1.25s cubic-bezier(.18,.75,.24,1) .36s backwards}
  @keyframes mobilePosterRise{from{opacity:0;scale:.4;translate:0 65px;filter:blur(6px)}to{opacity:1;scale:1;translate:0 0;filter:blur(0)}}
 }
+
+/* Phone mixer: each deck and the mixer occupy independent, contained rows. */
+@media (max-width: 767px) {
+  #booth #mixer-carousel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    align-items: start;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+    touch-action: auto;
+  }
+  #booth #mixer-carousel > div {
+    position: relative;
+    isolation: isolate;
+    contain: paint;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    scroll-snap-align: none;
+    padding: clamp(10px, 3.5vw, 16px);
+  }
+  #booth #mixer-carousel > div > .gap-4 {
+    display: grid;
+    grid-template-columns: minmax(44px, 1fr) minmax(0, 2.5fr) minmax(54px, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 6px;
+  }
+  #booth #mixer-carousel [id$="-jog"] {
+    width: 100%;
+    max-width: 144px;
+    height: auto;
+    aspect-ratio: 1;
+    min-width: 0;
+  }
+  #booth #mixer-carousel [id$="-tempo"] {
+    max-width: 60px;
+    touch-action: none;
+  }
+  #booth #mixer-carousel > div > .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: clamp(8px, 2.5vw, 12px);
+  }
+  #booth #mixer-carousel > div > .grid-cols-3 > div {
+    min-width: 0;
+  }
+  #booth #mixer-carousel input[type="range"]:not([id$="-tempo"]) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  #booth #mixer-carousel button[onclick="stopAllDecks()"] {
+    white-space: nowrap;
+    max-width: 100%;
+    padding-inline: 4px;
+  }
+  #booth #mixer-carousel > div > .grid-cols-3 > div:nth-child(2) {
+    align-self: stretch;
+  }
+}
