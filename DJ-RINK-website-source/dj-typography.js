@@ -28,7 +28,6 @@
  }
  function scan(){
   prepare(q('.site-brand-logo'),'logo');
-  prepare(q('#hero .hero-photo-stage + div > div > span:first-child'),'cinematic');
   prepare(q('#booth h2'),'chrome');
   prepare(q('#achievements h2'),'split');
   prepare(q('#albums h2'),'vinyl');

@@ -92,8 +92,8 @@ editSection('riders', section => {
 html = html.replace(/<p\b[^>]*>\s*Hospitality &amp; technical specs apply to all domestic &amp; international bookings\.\s*<\/p>/g, '');
 // Load the lightweight typography enhancements separately from the mixer and rider logic.
 if (!html.includes('dj-typography.css')) {
-  replaceOnce('</head>', '<link rel="stylesheet" href="./dj-typography.css?v=stage-type-20261231">\n</head>');
-  replaceOnce('</body>', '<script src="./dj-typography.js?v=stage-type-20261231"></script>\n</body>');
+  replaceOnce('</head>', '<link rel="stylesheet" href="./dj-typography.css?v=stage-type-clean-hero-20261231">\n</head>');
+  replaceOnce('</body>', '<script src="./dj-typography.js?v=stage-type-clean-hero-20261231"></script>\n</body>');
 }
 // Booking form cleanup: retain required input IDs and payload fields.
 editSection('booking', section => {
@@ -122,5 +122,7 @@ if (!html.includes('dj-final-layout.css')) {
   replaceOnce('</head>', '<link rel="stylesheet" href="./dj-final-layout.css?v=clean-form-flip-20261231">\n</head>');
   replaceOnce('</body>', '<script src="./dj-final-layout.js?v=clean-form-flip-20261231"></script>\n</body>');
 }
+// Remove the redundant hero metadata strip, preserving the banner, posters and genre marquee.
+editSection('hero', section => removeRequired(section, /<!-- Hero Bottom Meta Strip -->[\s\S]*?(?=<!-- Genre Marquee -->)/, 'hero metadata strip'));
 fs.writeFileSync(path, html);
 console.log('DJ RINK section updates applied');
