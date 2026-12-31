@@ -95,5 +95,32 @@ if (!html.includes('dj-typography.css')) {
   replaceOnce('</head>', '<link rel="stylesheet" href="./dj-typography.css?v=stage-type-20261231">\n</head>');
   replaceOnce('</body>', '<script src="./dj-typography.js?v=stage-type-20261231"></script>\n</body>');
 }
+// Booking form cleanup: retain required input IDs and payload fields.
+editSection('booking', section => {
+  section = section.replace(/(<(?:input|textarea)\b[^>]*\bid="bk-(?:name|venue|city|budget|phone|notes)"[^>]*?)\s+placeholder="[^"]*"/g, '$1');
+  section = section.replace('YOUR NAME *', 'NAME *').replace('YOUR PHONE / WHATSAPP *', 'PHONE *').replace('ANYTHING ELSE — GENRE, SET TIME, LINEUP','NOTES (OPTIONAL)');
+  // Associate existing labels with their fields for empty-input accessibility.
+  section = section.replace(/<label\b([^>]*)>([\s\S]*?)<\/label>(\s*<(?:input|select|textarea)\b[^>]*?id="(bk-[^"]+)")/g, '<label$1 for="$4">$2</label>$3');
+  return section;
+});
+html = removeRequired(html, /<span class="hidden sm:inline font-mono-tech[^"]*">\s*#5 ASIA DJANE\s*<\/span>/, 'logo ranking label');
+editSection('booth', section => removeRequired(section, /<div class="font-mono-tech text-xs uppercase tracking-\[0\.2em\] text-zinc-400 mb-4">\s*THE BOOTH\s*<\/div>/, 'booth eyebrow'));
+html = html.replace(/<footer\b[\s\S]*?<\/footer>/, footer => removeRequired(footer, /<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">[\s\S]*?<a href="#booking" class="hover:text-white">BOOKING<\/a>\s*<\/div>\s*<\/div>/, 'footer heading and links'));
+// Preserve the original poster and event details. Mobile uses two faces; desktop remains a two-column layout.
+editSection('shows', section => {
+  section = section.replace(/<div>(<img src="\.\/girl-power-roycee%20\(1\)\.jpg"[\s\S]*?<\/?div>)/, '<div class="show-front">$1');
+  // Use an explicit replacement for the existing image-only container.
+  if (!section.includes('class="show-front"')) throw new Error('Missing Girl Power poster');
+  section = section.replace(/(<div class="show-front">[\s\S]*?<img\b[^>]*>)(<\/div>)/, '$1<button type="button" class="show-open-details" aria-controls="show-details" aria-expanded="false"><span>View details</span><span aria-hidden="true">↻</span></button>$2');
+  section = section.replace('<div><p class="font-mono-tech text-xs tracking-widest', '<div class="show-back" id="show-details"><button type="button" class="show-close-details" aria-label="Back to event poster">← Poster</button><p class="font-mono-tech text-xs tracking-widest');
+  if (!section.includes('id="show-details"') || !section.includes('class="show-open-details"')) throw new Error('Missing Girl Power details panel');
+  return section;
+});
+// A past date cannot be submitted, even if the native picker is bypassed.
+replaceOnce("      if ([payload.name,payload.venue,payload.city]", "      const nowDate = new Date();\n      const minDate = nowDate.getFullYear()+'-'+String(nowDate.getMonth()+1).padStart(2,'0')+'-'+String(nowDate.getDate()).padStart(2,'0');\n      if (payload.date && payload.date < minDate) { feedback.textContent='Please select today or a future event date.'; return; }\n      if ([payload.name,payload.venue,payload.city]");
+if (!html.includes('dj-final-layout.css')) {
+  replaceOnce('</head>', '<link rel="stylesheet" href="./dj-final-layout.css?v=clean-form-flip-20261231">\n</head>');
+  replaceOnce('</body>', '<script src="./dj-final-layout.js?v=clean-form-flip-20261231"></script>\n</body>');
+}
 fs.writeFileSync(path, html);
 console.log('DJ RINK section updates applied');

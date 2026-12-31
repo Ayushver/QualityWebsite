@@ -1,0 +1,27 @@
+/* Cleaner Inter sans-serif typography; the graphic DJ RINK logo stays intact. */
+body,button,input,select,textarea,.font-mono-tech,.font-mono{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important}
+#booking-form label{font-size:.72rem;letter-spacing:.075em;font-weight:600}
+#booking-form input,#booking-form select,#booking-form textarea{font-size:16px}
+#booking-form input[type=date]{color-scheme:dark;min-width:0}
+#booking-form input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer}
+footer{display:flex;justify-content:center;align-items:center}
+footer .footer-social{justify-content:center;flex-wrap:wrap}
+#shows .show-open-details,#shows .show-close-details{display:none}
+#shows .show-front{position:relative;min-width:0}
+#shows .show-back{min-width:0}
+@media(max-width:767px){
+ #shows .show-layout.show-flip-ready{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"face";gap:0;align-items:center;padding:clamp(12px,3vw,20px);perspective:1200px}
+ #shows .show-flip-ready .show-front,#shows .show-flip-ready .show-back{grid-area:face;align-self:center;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.22,.7,.2,1),visibility 0s linear .275s}
+ #shows .show-flip-ready .show-front{transform:rotateY(0deg);visibility:visible;z-index:2}
+ #shows .show-flip-ready .show-back{transform:rotateY(180deg);visibility:hidden;z-index:1;padding:12px 4px}
+ #shows .show-flip-ready.show-flipped .show-front{transform:rotateY(-180deg);visibility:hidden;z-index:1;pointer-events:none}
+ #shows .show-flip-ready.show-flipped .show-back{transform:rotateY(0deg);visibility:visible;z-index:2}
+ #shows .show-flip-ready .show-front .show-photo{width:100%;height:auto;max-height:none;object-fit:contain;transform:none;animation:none}
+ #shows .show-flip-ready .show-open-details{display:flex;position:absolute;inset:0;width:100%;height:100%;border-radius:12px;align-items:flex-end;justify-content:flex-end;gap:8px;padding:14px;background:linear-gradient(transparent 75%,#0c080975);color:white;font-size:.8rem;font-weight:650;cursor:pointer}
+ #shows .show-open-details span{background:#1b1213e8;border:1px solid #e8a17870;border-radius:24px;padding:7px 11px}
+ #shows .show-flip-ready .show-close-details{display:inline-flex;padding:8px 12px;border:1px solid #e8a17870;border-radius:999px;margin-bottom:18px;color:#e8a178;font-size:.8rem}
+ #shows .show-back .show-clock{gap:5px;animation:none}
+ #shows .show-back #show-calendar,#shows .show-back a[href="#booking"]{margin:4px 4px 4px 0}
+ #shows .show-open-details:focus-visible,#shows .show-close-details:focus-visible{outline:2px solid #e8a178;outline-offset:3px}
+}
+@media(prefers-reduced-motion:reduce){#shows .show-flip-ready .show-front,#shows .show-flip-ready .show-back{transition:none!important;transform:none!important}}
