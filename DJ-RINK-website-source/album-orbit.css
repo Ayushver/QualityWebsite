@@ -45,8 +45,7 @@
  #hero .hero-photo-stage > a[href="#albums"]{--poster-entry-x:-28px;animation:heroPosterReveal 1.25s cubic-bezier(.18,.75,.24,1) .18s backwards}
  #hero .hero-photo-stage > a[href="#achievements"]{--poster-entry-x:28px;animation:heroPosterReveal 1.25s cubic-bezier(.18,.75,.24,1) .36s backwards}
  @keyframes heroPosterReveal{
-  0%{opacity:0;scale:.38;translate:var(--poster-entry-x) 22px;filter:blur(5px)}
-  72%{opacity:1;scale:1.045;translate:0 -3px;filter:blur(0)}
-  100%{opacity:1;scale:1;translate:0 0;filter:none}
+  0%{opacity:0;scale:.4;translate:0 120px;filter:blur(8px)}
+  100%{opacity:1;scale:1;translate:0 0;filter:blur(0)}
  }
 }
