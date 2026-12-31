@@ -46,3 +46,19 @@
 @media(min-width:768px){.technical-equipment-grid.rider-three-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(hover:hover){.technical-equipment summary:hover .equipment-scene{transform:scale(1.045)}}
 @media(prefers-reduced-motion:reduce){.equipment-scene{transition:none}}
+
+/* Awards and achievements share the same native disclosure pattern as the rider cards. */
+#achievements .ach-row{align-items:start}
+#achievements .ach-row + .ach-row,#achievements #awards-carousel{margin-top:clamp(12px,2vw,28px)}
+#achievements .ach-card{transition:border-color .25s ease,box-shadow .25s ease}
+#achievements .ach-card[open],#achievements .ach-card:focus-within{border-color:#e8a178}
+#achievements .ach-card summary{display:block;list-style:none;cursor:pointer;outline-offset:-3px}
+#achievements .ach-card summary::-webkit-details-marker{display:none}
+#achievements .ach-card summary:focus-visible{outline:2px solid #e8a178;border-radius:10px}
+#achievements .ach-card .achievement-caption{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:10px;align-items:center;padding:14px}
+#achievements .ach-card .achievement-caption strong{margin:0;line-height:1.35}
+#achievements .ach-card .achievement-description{padding:0 14px 16px;color:var(--ink-soft);font-size:.85rem;line-height:1.55}
+#achievements .ach-card[open] .achievement-description{animation:equipmentReveal .28s ease both}
+#achievements .ach-card[open] .equipment-chevron::before{transform:translateY(2px) rotate(225deg)}
+@media(hover:hover){#achievements .ach-card:hover{border-color:#e8a178;box-shadow:0 12px 25px rgba(0,0,0,.18)}}
+@media(prefers-reduced-motion:reduce){#achievements .ach-card{transition:none}#achievements .ach-card[open] .achievement-description{animation:none}}

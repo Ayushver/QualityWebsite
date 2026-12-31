@@ -56,9 +56,39 @@ if (!html.includes('album-orbit.css')) {
 html = html.replace(/(\.\/album-orbit\.(?:js|css))(?:\?[^"']*)?(?=["'])/g, '$1?v=responsive-motion-20261231');
 // Add photo-first cards to every rider tab.
 if (!html.includes('rider-equipment.css')) {
-  replaceOnce('</head>', '<link rel="stylesheet" href="./rider-equipment.css?v=rider-all-tabs-20261231">\n</head>');
-  replaceOnce('</head>', '<script src="./rider-equipment.js?v=rider-all-tabs-20261231"></script>\n</head>');
+  replaceOnce('</head>', '<link rel="stylesheet" href="./rider-equipment.css?v=rider-clean-copy-20261231">\n</head>');
+  replaceOnce('</head>', '<script src="./rider-equipment.js?v=rider-clean-copy-20261231"></script>\n</head>');
   replaceOnce('const r = RIDERS[idx];', "const r = RIDERS[idx];\n const panel = document.getElementById('rider-panel');\n const technical = typeof window.renderTechnicalRider === 'function';\n panel.classList.toggle('technical-rider-active', technical);\n if (technical) { window.renderTechnicalRider(panel, r); return; }");
 }
+// Remove redundant section copy and make the existing achievement images native disclosures.
+function editSection(id, edit) {
+  const pattern = new RegExp('<section\\s+id="' + id + '"[\\s\\S]*?<\\/section>');
+  const match = html.match(pattern);
+  if (!match) throw new Error('Missing section: ' + id);
+  html = html.replace(pattern, () => edit(match[0]));
+}
+function removeRequired(markup, pattern, label) {
+  if (!pattern.test(markup)) throw new Error('Missing copy: ' + label);
+  return markup.replace(pattern, '');
+}
+editSection('achievements', section => {
+  section = removeRequired(section, /<h3 class="ach-sub">\s*Broadcast media\s*<\/h3>/i, 'Broadcast media');
+  section = removeRequired(section, /<h3 class="ach-sub">\s*Awards and rankings\s*<\/h3>/i, 'Awards and rankings');
+  let count = 0;
+  section = section.replace(/<figure class="ach-card">([\s\S]*?)<figcaption><strong>([\s\S]*?)<\/strong>([\s\S]*?)<\/figcaption><\/figure>/g, (_, image, title, detail) => {
+    count++;
+    return '<details class="ach-card"><summary>' + image + '<div class="achievement-caption"><strong>' + title + '</strong><span class="equipment-chevron" aria-hidden="true"></span></div></summary><div class="achievement-description">' + detail + '</div></details>';
+  });
+  if (count !== 12) throw new Error('Expected 12 achievement cards; converted ' + count);
+  return section;
+});
+editSection('booth', section => removeRequired(section, /<p\b[^>]*>\s*Interactive mixer demo using synthesized practice sounds, not the original recordings\.\s*<\/p>/i, 'mixer description'));
+editSection('albums', section => removeRequired(section, /<p\b[^>]*>\s*Official singles, Times Music releases, and signature Bollywood &amp; Punjabi remixes\. Browse the releases and visit the original release pages\.\s*<\/p>/i, 'discography description'));
+editSection('riders', section => {
+  section = removeRequired(section, /<p\b[^>]*>\s*Four records, four requirements\. Hospitality applies to all domestic &amp; international bookings\.\s*<\/p>/i, 'rider description');
+  return removeRequired(section, /<div class="font-mono-tech text-xs uppercase tracking-\[0\.2em\] text-\[#c0a79d\] mb-4">\s*RIDERS\s*<\/div>/i, 'riders eyebrow');
+});
+// Keep the fallback rider renderer consistent with the photo-first cards.
+html = html.replace(/<p\b[^>]*>\s*Hospitality &amp; technical specs apply to all domestic &amp; international bookings\.\s*<\/p>/g, '');
 fs.writeFileSync(path, html);
 console.log('DJ RINK section updates applied');
