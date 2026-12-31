@@ -65,3 +65,17 @@
 #hero .hero-responsive-picture img{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;transform:none!important}
 @media(max-width:767px){#hero{min-height:0!important;height:auto!important}#hero .hero-photo-stage{padding:0!important}#hero .hero-banner-frame::after{opacity:.18}}
 @media(min-width:768px){#hero .hero-photo-stage{align-items:center;justify-content:center}#hero .hero-banner-frame{margin-inline:auto}}
+
+/* Show both hero floating posters on phones, with the same entrance. */
+@media(max-width:767px){
+ #hero .hero-photo-stage > a[href="#albums"],#hero .hero-photo-stage > a[href="#achievements"]{display:block!important;width:clamp(74px,23vw,132px)!important;top:57%!important;z-index:20!important;margin:0!important}
+ #hero .hero-photo-stage > a[href="#albums"]{left:3%!important}
+ #hero .hero-photo-stage > a[href="#achievements"]{right:3%!important}
+ #hero .hero-photo-stage > a[href="#albums"] img,#hero .hero-photo-stage > a[href="#achievements"] img{max-width:100%;height:auto}
+ #hero .hero-photo-stage > a[href="#albums"] .p-3,#hero .hero-photo-stage > a[href="#achievements"] .p-3{padding:5px}
+}
+@media(max-width:767px) and (prefers-reduced-motion:no-preference){
+ #hero .hero-photo-stage > a[href="#albums"]{animation:mobilePosterRise 1.25s cubic-bezier(.18,.75,.24,1) .18s backwards}
+ #hero .hero-photo-stage > a[href="#achievements"]{animation:mobilePosterRise 1.25s cubic-bezier(.18,.75,.24,1) .36s backwards}
+ @keyframes mobilePosterRise{from{opacity:0;scale:.4;translate:0 65px;filter:blur(6px)}to{opacity:1;scale:1;translate:0 0;filter:blur(0)}}
+}
