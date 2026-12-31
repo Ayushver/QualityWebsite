@@ -1,0 +1,32 @@
+/* Equipment cards: scoped exclusively to the Technical Rider tab. */
+#rider-panel.technical-rider-active{display:block;min-width:0;padding:clamp(16px,3vw,42px)}
+.technical-rider-heading{margin-bottom:clamp(18px,3vw,36px)}
+.technical-rider-heading h3{font-size:clamp(28px,4vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.035em;margin:8px 0 10px}
+.technical-rider-heading p{color:#c0a79d;font-size:.875rem;line-height:1.6;max-width:60ch}
+.technical-rider-eyebrow{font-size:.7rem;letter-spacing:.16em;color:#e8a178;text-transform:uppercase}
+.technical-equipment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;min-width:0}
+.technical-equipment{min-width:0;background:#211719;border:1px solid rgba(232,161,120,.24);border-radius:16px;overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease}
+.technical-equipment[open],.technical-equipment:focus-within{border-color:#e8a178}
+.technical-equipment summary{display:block;cursor:pointer;list-style:none;outline-offset:-3px}
+.technical-equipment summary::-webkit-details-marker{display:none}
+.technical-equipment summary:focus-visible{outline:2px solid #e8a178;border-radius:14px}
+.equipment-visual{display:flex;align-items:center;justify-content:center;gap:5%;aspect-ratio:5/4;overflow:hidden;background:#f7f4f0;padding:8%;border-radius:13px 13px 0 0}
+.equipment-visual img{display:block;min-width:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .45s cubic-bezier(.2,.7,.25,1)}
+.equipment-visual.equipment-pair img{width:47%}
+.equipment-caption{display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;gap:10px;padding:16px}
+.equipment-caption strong{display:block;font-size:clamp(.83rem,1.1vw,1rem);font-weight:650;line-height:1.4;color:#fff;letter-spacing:.015em}
+.equipment-qty{display:block;color:#e8a178;font-size:.72rem;letter-spacing:.07em;margin-top:5px}
+.equipment-chevron{width:24px;height:24px;border:1px solid rgba(232,161,120,.4);border-radius:50%;display:grid;place-items:center;color:#e8a178}
+.equipment-chevron::before{content:'';width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s ease}
+.technical-equipment[open] .equipment-chevron::before{transform:translateY(2px) rotate(225deg)}
+.equipment-specs{padding:0 16px 17px;color:#d9c9c2;font-size:.83rem;line-height:1.65}
+.technical-equipment[open] .equipment-specs{animation:equipmentReveal .28s ease both}
+.equipment-example{font-size:.75rem;color:#bda6a0;margin-top:8px}
+.equipment-credit{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:.7rem}
+.equipment-credit a{color:#e8a178;text-decoration:underline;text-underline-offset:3px}
+@keyframes equipmentReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:hover){.technical-equipment:hover{border-color:#e8a178;box-shadow:0 12px 25px rgba(0,0,0,.18)}.technical-equipment summary:hover img{transform:scale(1.045)}}
+@media(min-width:1100px){.technical-equipment-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1600px){.technical-equipment-grid{gap:24px}}
+@media(max-width:639px){.technical-equipment-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(86%,320px);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#855747 transparent;overscroll-behavior-x:contain;gap:12px;padding:2px 2px 12px;align-items:start}.technical-equipment{scroll-snap-align:start}.equipment-caption{padding:14px}.equipment-visual{aspect-ratio:5/4}}
+@media(prefers-reduced-motion:reduce){.technical-equipment,.equipment-visual img,.equipment-chevron::before{transition:none}.technical-equipment[open] .equipment-specs{animation:none}}

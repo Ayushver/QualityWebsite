@@ -54,5 +54,11 @@ if (!html.includes('album-orbit.css')) {
   replaceOnce('</body>', '<script src="./album-orbit.js"></script>\n</body>');
 }
 html = html.replace(/(\.\/album-orbit\.(?:js|css))(?:\?[^"']*)?(?=["'])/g, '$1?v=responsive-motion-20261231');
+// Add technical rider cards without changing the remaining rider tabs.
+if (!html.includes('rider-equipment.css')) {
+  replaceOnce('</head>', '<link rel="stylesheet" href="./rider-equipment.css?v=rider-cards-20261231">\n</head>');
+  replaceOnce('</head>', '<script src="./rider-equipment.js?v=rider-cards-20261231"></script>\n</head>');
+  replaceOnce('const r = RIDERS[idx];', "const r = RIDERS[idx];\n const panel = document.getElementById('rider-panel');\n const technical = idx === 0 && typeof window.renderTechnicalRider === 'function';\n panel.classList.toggle('technical-rider-active', technical);\n if (technical) { window.renderTechnicalRider(panel, r); return; }");
+}
 fs.writeFileSync(path, html);
 console.log('DJ RINK section updates applied');
