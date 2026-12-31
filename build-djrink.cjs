@@ -90,5 +90,10 @@ editSection('riders', section => {
 });
 // Keep the fallback rider renderer consistent with the photo-first cards.
 html = html.replace(/<p\b[^>]*>\s*Hospitality &amp; technical specs apply to all domestic &amp; international bookings\.\s*<\/p>/g, '');
+// Load the lightweight typography enhancements separately from the mixer and rider logic.
+if (!html.includes('dj-typography.css')) {
+  replaceOnce('</head>', '<link rel="stylesheet" href="./dj-typography.css?v=stage-type-20261231">\n</head>');
+  replaceOnce('</body>', '<script src="./dj-typography.js?v=stage-type-20261231"></script>\n</body>');
+}
 fs.writeFileSync(path, html);
 console.log('DJ RINK section updates applied');
