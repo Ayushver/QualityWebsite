@@ -47,5 +47,9 @@ if (!/id=["']shows["']/.test(html)) {
   replaceOnce('<section id="riders"', shows + '<section id="riders"');
   replaceOnce('<a href="#riders" class="hover:text-white transition-colors">RIDERS</a>', '<a href="#shows" class="hover:text-white transition-colors">SHOWS</a>\n          <a href="#riders" class="hover:text-white transition-colors">RIDERS</a>');
 }
+if (!html.includes('album-orbit.css')) {
+  replaceOnce('</head>', '<link rel="stylesheet" href="./album-orbit.css">\n</head>');
+  replaceOnce('</body>', '<script src="./album-orbit.js"></script>\n</body>');
+}
 fs.writeFileSync(path, html);
 console.log('DJ RINK section updates applied');
