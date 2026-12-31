@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": null,
+  "buildCommand": "node build-djrink.cjs",
   "installCommand": null,
   "outputDirectory": "DJ-RINK-website-source"
 }
