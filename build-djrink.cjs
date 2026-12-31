@@ -9,18 +9,18 @@ replaceOnce('STEP UP TO THE DECKS.', "Mix DJ Rink’s Tracks Live");
 replaceOnce('Awards and <em>achievements.</em>', 'Awards and <em>Achievements</em>');
 if (!/id=["']shows["']/.test(html)) {
   const shows = `<section id="shows" class="py-20 sm:py-28 border-b border-[#e8a178]/20 bg-[#140d0e]">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+  <div class="show-shell max-w-[1440px] mx-auto px-4 sm:px-8">
     <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#e8a178] mb-4">Live performances</p>
     <h2 class="display-title">Girl Power <em>Live.</em></h2>
     <style>
-    #shows .show-photo{animation:showReveal .9s ease both;transition:transform .5s ease}
-    #shows .show-photo:hover{transform:scale(1.025)}
+    #shows .show-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1rem,3vw,4rem);align-items:center} #shows .show-photo{display:block;width:100%;height:auto;max-height:85vh;object-fit:contain;margin:auto;animation:showReveal .9s ease both;transition:transform .5s ease}
+    @media(min-width:768px){#shows .show-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}} @media(min-width:1600px){#shows .show-shell{max-width:1800px}} #shows .show-photo:hover{transform:scale(1.025)}
     #shows .show-clock{animation:showReveal .9s .15s ease both}
     @keyframes showReveal{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
     @media(prefers-reduced-motion:reduce){#shows .show-photo,#shows .show-clock{animation:none;transition:none}}
     </style>
-    <div class="grid md:grid-cols-2 gap-8 mt-10 items-center border border-[#e8a178]/30 rounded-2xl p-6 sm:p-12">
-      <div><img src="./djrink-main-banner.webp" alt="DJ RINK performing — artist promotional image" class="show-photo w-full max-w-sm mx-auto rounded-xl border border-white/15" loading="lazy"><p class="text-xs text-[#c0a79d] mt-3 text-center">Artist promotional image</p></div>
+    <div class="show-layout mt-10 border border-[#e8a178]/30 rounded-2xl p-6 sm:p-12">
+      <div><img src="./girl-power-roycee.jpg" alt="Girl Power Live — Roycee Kolkata event poster" class="show-photo rounded-xl border border-white/15" loading="lazy" onerror="this.onerror=null;this.src='./djrink-main-banner.webp';this.alt='DJ RINK promotional image (poster unavailable)'"></div>
       <div><p class="font-mono-tech text-xs tracking-widest text-[#e8a178] mb-4" id="show-status">PAST EVENT / 21 NOV 2026</p>
       <h3 class="text-3xl sm:text-5xl font-bold mb-4">Girl Power — Roycee Kolkata</h3>
       <p class="text-[#c0a79d] mb-4">Hyatt Regency, Kolkata • 10 PM – 4 AM</p>
