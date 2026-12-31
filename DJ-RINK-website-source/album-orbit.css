@@ -52,8 +52,8 @@
 
 /* Animated stage-fire glow and rising embers, restricted to outer banner edges */
 #hero .hero-banner-frame::before,#hero .hero-banner-frame::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen;mask-image:linear-gradient(90deg,#000 0%,#000 16%,transparent 33%,transparent 67%,#000 84%,#000 100%)}
-#hero .hero-banner-frame::before{background:radial-gradient(ellipse at 9% 82%,#ff651e70,transparent 29%),radial-gradient(ellipse at 91% 76%,#ff9c3355,transparent 27%);animation:stageFireGlow 2.1s ease-in-out infinite alternate}
-#hero .hero-banner-frame::after{background-image:radial-gradient(circle,#ffd49a 0 1px,transparent 2px),radial-gradient(circle,#ff812c 0 1px,transparent 2px);background-size:83px 137px,127px 191px;opacity:.35;animation:stageFireEmbers 7s linear infinite}
-@keyframes stageFireGlow{0%{opacity:.35;transform:scaleY(.96)}40%{opacity:.72}70%{opacity:.48}100%{opacity:.85;transform:scaleY(1.025)}}
+#hero .hero-banner-frame::before{background:radial-gradient(ellipse at 9% 82%,#ff651e70,transparent 29%),radial-gradient(ellipse at 91% 76%,#ff9c3355,transparent 27%);animation:stageFireGlow 3.6s cubic-bezier(.3,.1,.35,1) infinite}
+#hero .hero-banner-frame::after{background-image:radial-gradient(circle,#ffd49a 0 1px,transparent 2px),radial-gradient(circle,#ff812c 0 1px,transparent 2px);background-size:83px 137px,127px 191px;opacity:.35;animation:stageFireEmbers 3.5s linear infinite}
+@keyframes stageFireGlow{0%,100%{opacity:.22;transform:scaleY(.96)}18%{opacity:.75;transform:scaleY(1.035)}34%{opacity:.55;transform:scaleY(1.01)}60%{opacity:.25;transform:scaleY(.98)}80%{opacity:.18;transform:scaleY(.96)}}
 @keyframes stageFireEmbers{from{background-position:0 0,40px 0}to{background-position:0 -137px,40px -191px}}
 @media(prefers-reduced-motion:reduce){#hero .hero-banner-frame::before,#hero .hero-banner-frame::after{animation:none;opacity:.15}}
