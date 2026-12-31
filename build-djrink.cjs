@@ -20,7 +20,7 @@ if (!/id=["']shows["']/.test(html)) {
     @media(prefers-reduced-motion:reduce){#shows .show-photo,#shows .show-clock{animation:none;transition:none}}
     </style>
     <div class="show-layout mt-10 border border-[#e8a178]/30 rounded-2xl p-6 sm:p-12">
-      <div><img src="./girl-power-roycee.jpg" alt="Girl Power Live — Roycee Kolkata event poster" class="show-photo rounded-xl border border-white/15" loading="lazy" onerror="this.onerror=null;this.src='./djrink-main-banner.webp';this.alt='DJ RINK promotional image (poster unavailable)'"></div>
+      <div><img src="./girl-power-roycee%20(1).jpg" alt="Girl Power Live — Roycee Kolkata event poster" class="show-photo rounded-xl border border-white/15" loading="lazy" onerror="this.onerror=null;this.src='./djrink-main-banner.webp';this.alt='DJ RINK promotional image (poster unavailable)'"></div>
       <div><p class="font-mono-tech text-xs tracking-widest text-[#e8a178] mb-4" id="show-status">PAST EVENT / 21 NOV 2026</p>
       <h3 class="text-3xl sm:text-5xl font-bold mb-4">Girl Power — Roycee Kolkata</h3>
       <p class="text-[#c0a79d] mb-4">Hyatt Regency, Kolkata • 10 PM – 4 AM</p>
