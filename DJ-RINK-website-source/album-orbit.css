@@ -57,3 +57,11 @@
 @keyframes stageFireGlow{0%,100%{opacity:.22;transform:scaleY(.96)}18%{opacity:.75;transform:scaleY(1.035)}34%{opacity:.55;transform:scaleY(1.01)}60%{opacity:.25;transform:scaleY(.98)}80%{opacity:.18;transform:scaleY(.96)}}
 @keyframes stageFireEmbers{from{background-position:0 0,40px 0}to{background-position:0 -137px,40px -191px}}
 @media(prefers-reduced-motion:reduce){#hero .hero-banner-frame::before,#hero .hero-banner-frame::after{animation:none;opacity:.15}}
+
+/* Responsive hero: preserve the complete artwork, independent of viewport height. */
+#hero .hero-photo-stage{width:100%;min-width:0;min-height:0;height:auto!important;flex:0 0 auto!important;overflow:hidden}
+#hero .hero-banner-frame{width:100%!important;height:auto!important;max-width:none!important;aspect-ratio:auto!important;overflow:hidden;isolation:isolate}
+#hero .hero-responsive-picture{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important}
+#hero .hero-responsive-picture img{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;transform:none!important}
+@media(max-width:767px){#hero{min-height:0!important;height:auto!important}#hero .hero-photo-stage{padding:0!important}#hero .hero-banner-frame::after{opacity:.18}}
+@media(min-width:768px){#hero .hero-photo-stage{align-items:center;justify-content:center}#hero .hero-banner-frame{margin-inline:auto}}
