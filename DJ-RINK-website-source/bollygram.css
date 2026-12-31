@@ -1,0 +1,30 @@
+/* Fixed original Bollygram cover and one on-demand preview player. */
+#bollygram{padding:clamp(48px,7vw,110px) 0;border-bottom:1px solid #e8a17833;background:#10080b}
+#bollygram .bolly-shell{max-width:1440px;margin:auto;padding-inline:clamp(16px,2.2vw,32px)}
+#bollygram .bolly-heading{margin-bottom:clamp(18px,3vw,36px)}
+#bollygram .bolly-heading h2{margin:0 0 8px}
+#bollygram .bolly-heading p{color:#d9b4a2;font-size:clamp(.9rem,1.35vw,1.1rem);letter-spacing:.02em}
+#bollygram .bolly-player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4.5vw,70px);align-items:center;padding:clamp(18px,4vw,48px);border:1px solid #e8a17840;border-radius:22px;background:radial-gradient(ellipse at 20% 35%,#801e2938,transparent 55%),linear-gradient(120deg,#211014,#140a0d);min-width:0}
+#bollygram .bolly-art{width:100%;max-width:500px;justify-self:center;touch-action:pan-y;min-width:0}
+#bollygram .bolly-art img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #e8a17855;box-shadow:0 20px 48px #0007}
+#bollygram .bolly-controls{min-width:0;display:flex;flex-direction:column;gap:clamp(14px,2vw,24px)}
+#bollygram .bolly-edition{color:#e8a178;font-size:.7rem;font-weight:650;letter-spacing:.13em;margin-bottom:12px}
+#bollygram .bolly-track-wrap{min-height:clamp(90px,11vw,158px);display:flex;flex-direction:column;justify-content:center}
+#bollygram #bolly-track{font-weight:850;line-height:1.12;font-size:clamp(32px,4.2vw,66px);letter-spacing:-.045em;color:#fff5ee;overflow-wrap:anywhere;margin:0}
+#bollygram #bolly-track.bolly-reveal{animation:bollyReveal .55s cubic-bezier(.18,.7,.22,1) both}
+#bollygram .bolly-progress input{display:block;width:100%;margin:0;accent-color:#e8a178;cursor:pointer}
+#bollygram .bolly-progress input:disabled{opacity:.62;cursor:default}
+#bollygram .bolly-progress>div{display:flex;justify-content:space-between;color:#c0a79d;font-size:.77rem;font-variant-numeric:tabular-nums;margin-top:7px}
+#bollygram .bolly-buttons{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,24px)}
+#bollygram .bolly-buttons button{display:grid;place-items:center;border:1px solid #e8a17866;border-radius:50%;color:#fef5ed;background:#ffffff0b;min-width:48px;min-height:48px;cursor:pointer;font-size:1.2rem;transition:background .2s,transform .2s}
+#bollygram .bolly-buttons button#bolly-play{height:66px;width:66px;color:#211014;background:#e8a178;font-size:1.4rem;border-color:#e8a178;box-shadow:0 8px 24px #e8a17833}
+#bollygram button:focus-visible,#bollygram input:focus-visible{outline:2px solid #e8a178;outline-offset:4px}
+#bollygram .bolly-dots{display:flex;align-items:center;justify-content:center;gap:1px}
+#bollygram .bolly-dots button{display:grid;place-items:center;width:32px;height:32px;background:transparent;cursor:pointer;border:0;padding:0}
+#bollygram .bolly-dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:#705459;transition:background .2s,transform .2s}
+#bollygram .bolly-dots button[aria-current="true"]::before{background:#e8a178;transform:scale(1.4)}
+#bollygram .bolly-status{color:#c0a79d;font-size:.78rem;text-align:center;min-height:1.3em;margin:0}
+@keyframes bollyReveal{from{opacity:.15;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@media(hover:hover){#bollygram .bolly-buttons button:hover{background:#e8a17833;transform:translateY(-2px)}#bollygram .bolly-buttons button#bolly-play:hover{background:#ffd0a2}}
+@media(max-width:767px){#bollygram .bolly-player{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px}#bollygram .bolly-art{max-width:380px}#bollygram .bolly-controls{gap:14px}#bollygram .bolly-track-wrap{min-height:88px;text-align:center}#bollygram #bolly-track{font-size:clamp(28px,8vw,44px)}#bollygram .bolly-edition{margin-bottom:8px}#bollygram .bolly-buttons button#bolly-play{width:60px;height:60px}#bollygram .bolly-dots button{width:32px;height:34px}}
+@media(prefers-reduced-motion:reduce){#bollygram #bolly-track.bolly-reveal{animation:none}#bollygram button,#bollygram button::before{transition:none}}
