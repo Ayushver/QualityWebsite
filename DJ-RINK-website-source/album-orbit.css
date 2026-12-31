@@ -36,3 +36,6 @@
  #albums #albums-grid.orbit-active>div button{font-size:10px}
  .mobile-swipe-track{touch-action:pan-x pan-y;scroll-snap-type:x mandatory}
 }
+
+@media(min-width:768px){#albums .orbit-stage{touch-action:pan-y;cursor:grab;user-select:none}#albums .orbit-stage:active{cursor:grabbing}#albums .orbit-stage img{-webkit-user-drag:none}}
+#albums .orbit-toggle[hidden]{display:none!important}
