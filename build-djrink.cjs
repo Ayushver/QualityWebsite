@@ -51,6 +51,6 @@ if (!html.includes('album-orbit.css')) {
   replaceOnce('</head>', '<link rel="stylesheet" href="./album-orbit.css">\n</head>');
   replaceOnce('</body>', '<script src="./album-orbit.js"></script>\n</body>');
 }
-html = html.replace(/(\.\/album-orbit\.(?:js|css))(?:\?[^"']*)?(?=["'])/g, '$1?v=slow-orbit-20261231');
+html = html.replace(/(\.\/album-orbit\.(?:js|css))(?:\?[^"']*)?(?=["'])/g, '$1?v=hero-posters-20261231');
 fs.writeFileSync(path, html);
 console.log('DJ RINK section updates applied');
