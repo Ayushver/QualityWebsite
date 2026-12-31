@@ -11,3 +11,12 @@
 #albums #albums-grid.orbit-active{z-index:3;position:absolute!important;display:block!important;overflow:visible!important;transform:none!important}
 #albums #albums-grid.orbit-active>div{position:absolute!important;width:clamp(75px,12%,170px);transition:none!important;animation:none!important}
 @media(max-width:600px){#albums .orbit-stage{height:470px}#albums #albums-grid.orbit-active>div{width:76px}#albums .orbit-banner{width:32%}}
+
+/* Responsive photo depth */
+#albums > div{max-width:96vw!important;width:100%}
+#albums .orbit-stage{perspective:1600px;height:clamp(480px,48vw,1100px)}
+#albums .orbit-banner{width:clamp(110px,28%,850px);max-height:40%;filter:drop-shadow(0 20px 35px #e8a17840);animation:banner3D 8s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes banner3D{0%,100%{transform:translate(-50%,-50%) rotateY(-8deg) translateZ(20px)}50%{transform:translate(-50%,-53%) rotateY(8deg) translateZ(60px)}}
+@media(min-width:1920px){#albums #albums-grid.orbit-active>div{width:clamp(170px,10vw,300px)}}
+@media(max-width:600px){#albums .orbit-stage{height:490px;perspective:800px}#albums .orbit-banner{width:34%}#albums #albums-grid.orbit-active>div{width:clamp(65px,20vw,90px)}}
+@media(prefers-reduced-motion:reduce){#albums .orbit-banner{animation:none}}
